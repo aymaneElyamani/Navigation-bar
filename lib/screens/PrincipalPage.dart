@@ -5,6 +5,8 @@ import 'package:curved_app2/screens/Pictures.dart';
 import 'package:curved_app2/screens/Profile.dart';
 import 'package:flutter/material.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
+import 'package:animations/animations.dart';
+
 class Principalpage extends StatefulWidget {
   const Principalpage({super.key});
 
@@ -28,7 +30,6 @@ class _PrincipalpageState extends State<Principalpage> {
           Icon(Icons.local_library_rounded, size: 30),
           Icon(Icons.picture_as_pdf, size: 30),
           Icon(Icons.perm_identity, size: 30),
-
         ],
         color: Colors.white,
         buttonBackgroundColor: Colors.white,
@@ -42,7 +43,17 @@ class _PrincipalpageState extends State<Principalpage> {
         },
         letIndexChange: (index) => true,
       ),
-      body: screens[_page]
+      body: PageTransitionSwitcher(
+        duration: const Duration(milliseconds: 500),
+        transitionBuilder: (child, primaryAnimation, secondaryAnimation) {
+          return FadeThroughTransition(
+            animation: primaryAnimation,
+            secondaryAnimation: secondaryAnimation,
+            child: child,
+          );
+        },
+        child: screens[_page],
+      ),
     );
   }
 }
